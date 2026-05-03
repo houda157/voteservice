@@ -4,6 +4,9 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
+/*
+change name of the table from Poll to polls
+ */
 @Table(name = "polls")
 public class Poll {
 
@@ -24,11 +27,20 @@ public class Poll {
     private LocalDateTime closesAt;
 
     @Version
-    private Integer version; // optimistic locking
+    private Integer version;
+    // Utilisé pour le "optimistic locking"
+    // Permet d’éviter les conflits quand plusieurs utilisateurs modifient la même donnée en même temps
+    // Spring/JPA augmente automatiquement cette valeur à chaque mise à jour
 
     @PrePersist
     protected void onCreate() {
+
+        // Cette méthode est exécutée automatiquement AVANT l’insertion en base de données
+
         this.createdAt = LocalDateTime.now();
+
+        // On enregistre la date et l’heure actuelles
+        // Cela permet de savoir quand l’objet a été créé
     }
 
     public Long getId() { return id; }

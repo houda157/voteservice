@@ -4,6 +4,10 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
+/*
+    change name of the table from Vote to votes in the database
+    add unique constraint to (userId,pollId) because every user must make a unique vote
+ */
 @Table(
     name = "votes",
     uniqueConstraints = @UniqueConstraint(columnNames = {"userId", "pollId"})
